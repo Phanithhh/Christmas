@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas!</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A knitted Christmas card with presents to open and a tree full of wishes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="music" class="music" type="button">Play music</button>
+
+<main>
+  <header class="hero" id="hero">
+    <canvas id="knit" aria-hidden="true"></canvas>
+    <h1 class="sr">Merry Christmas</h1>
+    <div class="photos" id="photos">
+    <figure class="photo" id="photo">
+      <img src="photo.jpg" width="1000" height="914" alt="Portrait in a red reindeer sweater, beside a Christmas tree and presents">
+      <div class="bulbs" aria-hidden="true"></div>
+    </figure>
+    <figure class="photo" id="their-photo" hidden>
+      <img id="their-pic" alt="">
+      <div class="bulbs" aria-hidden="true"></div>
+    </figure>
+    </div>
+    <div class="label">
+      <p class="dear" id="dear" hidden></p>
+      <p id="greeting">From me to you: may your day be warm, your plate be full, and something good be on its way.</p>
+      <p class="from" id="from" hidden></p>
+      <div class="actions">
+        <a class="btn" href="#presents" id="go">Open your presents</a>
+        <button class="btn quiet" id="blizzard" type="button">Make it snow!</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="presents" id="presents">
+    <h2 id="gift-title">Six presents, all for you</h2>
+    <p class="lead" id="count" aria-live="polite">Tap one to see what's inside.</p>
+    <div class="gifts" id="gifts"></div>
+  </section>
+
+  <section class="wishes" id="wishes">
+    <div class="tree" id="tree">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <rect x="176" y="430" width="48" height="60" rx="6" fill="#6d4027"/>
+        <path d="M200 215 L375 425 Q200 475 25 425Z" fill="#1d6b45"/>
+        <path d="M200 125 L330 310 Q200 352 70 310Z" fill="#25804f"/>
+        <path d="M200 45 L285 195 Q200 228 115 195Z" fill="#2f955d"/>
+        <g fill="none" stroke="#f5c451" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11">
+          <path d="M127 172 Q205 215 262 155"/><path d="M88 285 Q210 335 303 272"/><path d="M52 394 Q215 455 340 384"/>
+        </g>
+        <path class="star" d="M200 8l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#f5c451"/>
+      </svg>
+    </div>
+    <div class="wish-side">
+      <h2>Hang a wish on the tree</h2>
+      <p>Every ornament is holding a good thing that could happen. Tap one to read it, then add your own.</p>
+      <blockquote id="reading" aria-live="polite">Pick an ornament…</blockquote>
+      <form id="form">
+        <label for="wish">I wish for…</label>
+        <div class="row">
+          <input id="wish" maxlength="90" autocomplete="off" required placeholder="a trip with my best friends">
+          <button class="btn" type="submit">Hang it</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="maker" id="maker">
+    <h2>Send this card to someone</h2>
+    <p class="lead">Write their name and your wish. You'll get a link that opens a card made just for them.</p>
+    <form id="card">
+      <label>Their name <input id="to" maxlength="30" autocomplete="off" required></label>
+      <label>Your name <input id="by" maxlength="30" autocomplete="off"></label>
+      <div class="wide">
+        <label for="pic">Their photo</label> <small>Optional. The middle of the picture is used.</small>
+        <input id="pic" type="file" accept="image/*">
+        <button class="plain" id="pic-clear" type="button" hidden>Remove photo</button>
+        <p id="pic-error" role="alert"></p>
+      </div>
+      <label class="wide">Your wish for them <textarea id="msg" maxlength="240" rows="3" required placeholder="I hope this year brings you…"></textarea></label>
+      <label class="wide">What's inside their presents? <small>Optional. One wish per line, up to six.</small>
+        <textarea id="own" maxlength="480" rows="3" placeholder="You pass your exam&#10;We finally go to the beach"></textarea></label>
+      <div class="label live wide" aria-hidden="true">
+        <img class="thumb" id="live-pic" alt="" hidden>
+        <p class="dear" id="live-to"></p><p id="live-msg"></p><p class="from" id="live-by"></p>
+      </div>
+      <button class="btn wide" type="submit">Make their card</button>
+    </form>
+    <div id="ready" hidden>
+      <label for="link">Their link</label>
+      <input id="link" readonly>
+      <div class="actions">
+        <button class="btn" id="copy" type="button">Copy link</button>
+        <a class="btn quiet" id="preview" target="_blank" rel="noopener">See their card</a>
+      </div>
+      <p id="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>May good things find you, today and all through the new year.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
